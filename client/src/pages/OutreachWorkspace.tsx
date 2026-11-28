@@ -72,7 +72,7 @@ function parseRecipients(text: string): Recipient[] {
       eligible: previous ? previous.eligible && eligible : eligible,
     });
   }
-  return [...recipients.values()];
+  return Array.from(recipients.values());
 }
 
 export default function OutreachWorkspace() {
