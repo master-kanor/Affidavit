@@ -1,34 +1,54 @@
-import { useLocation } from "wouter";
+import { Link, useLocation } from "wouter";
 import { SupabaseAuthUI } from "@/components/SupabaseAuthUI";
-import { ArrowLeft, FileCheck2, LockKeyhole, Scale, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Scale, ShieldCheck, Users } from "lucide-react";
 
-export function Auth() {
+type Audience = "default" | "client" | "admin";
+const links = {
+  default: "/dashboard",
+  client: "/client",
+  admin: "/admin",
+} satisfies Record<Audience, string>;
+
+export function Auth({ audience = "default" }: { audience?: Audience }) {
   const [, setLocation] = useLocation();
+  const admin = audience === "admin";
+  const Icon = admin ? ShieldCheck : Users;
   return (
-    <div className="min-h-screen bg-[#fafafa]">
-      <header className="border-b border-white/10 bg-[#09090b] px-5 py-5 text-white sm:px-6">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
-          <button className="flex items-center gap-3 text-left" onClick={() => setLocation("/")}>
-            <Scale className="h-7 w-7 text-[#6366f1]" aria-hidden="true" />
-            <span><span className="block text-sm font-bold uppercase tracking-[0.2em]">Master Kanor Case</span><span className="mt-1 hidden text-xs uppercase tracking-[0.14em] text-[#c7d1d5] sm:block">Secure Case Documentation Portal</span></span>
-          </button>
-          <button className="inline-flex min-h-11 items-center gap-2 border border-white/25 px-3 text-sm font-semibold hover:bg-white/10" onClick={() => setLocation("/")}><ArrowLeft className="h-4 w-4" /> Portal</button>
+    <div className="flex min-h-screen flex-col bg-[#f7f8fa] text-[#151821]">
+      <header className="border-b border-[#e4e7ed] bg-white">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+          <Link href="/" className="flex items-center gap-3 text-sm font-semibold">
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#172338] text-[#e2c797]">
+              <Scale className="h-5 w-5" aria-hidden="true" />
+            </span>
+            Master Kanor Case
+          </Link>
+          <Link href="/" className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm text-[#49536b] hover:bg-[#f0f2f6]">
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Portal
+          </Link>
         </div>
       </header>
-      <main id="main-content" className="mx-auto grid min-h-[calc(100vh-155px)] max-w-6xl gap-10 px-5 py-12 sm:px-6 lg:grid-cols-[1fr_440px] lg:items-center lg:py-16">
-        <section className="max-w-xl">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#4338ca]">Authorized access</p>
-          <h1 className="mt-4 font-serif text-4xl font-semibold leading-tight text-[#09090b] sm:text-5xl">Review sensitive case material with controlled disclosure.</h1>
-          <p className="mt-5 text-base leading-7 text-[#71717a]">Your account role determines which records, evidence, and administrative actions are available after sign-in.</p>
-          <ul className="mt-8 space-y-4 text-sm leading-6 text-[#52616a]">
-            <li className="flex gap-3"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#356044]" />Role and resource permissions are verified for every protected workspace.</li>
-            <li className="flex gap-3"><FileCheck2 className="mt-0.5 h-5 w-5 shrink-0 text-[#356044]" />Source text, evidence metadata, and review status remain distinguishable.</li>
-            <li className="flex gap-3"><LockKeyhole className="mt-0.5 h-5 w-5 shrink-0 text-[#356044]" />No case document or evidence file is published from this sign-in page.</li>
-          </ul>
+      <main id="main-content" className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-8 px-5 py-10 sm:px-8 lg:grid-cols-[1fr_440px] lg:gap-14 lg:py-20">
+        <section className="overflow-hidden rounded-[1.75rem] bg-[#172338] p-7 text-white sm:p-12">
+          <Icon className="mb-8 h-8 w-8 text-[#e2c797]" aria-hidden="true" />
+          <h1 className="max-w-md font-serif text-4xl font-semibold leading-tight sm:text-5xl">
+            {admin ? "Administrator sign in" : "Client sign in"}
+          </h1>
+          <p className="mt-5 max-w-md text-base leading-7 text-[#dbe3f0]">
+            {admin
+              ? "Manage portal access, publishing, and outreach with an authorized Owner or Admin account."
+              : "Sign in with your assigned account to review the case materials available to you."}
+          </p>
+          <Link href={admin ? "/client/login" : "/admin/login"} className="mt-7 inline-flex min-h-11 items-center rounded-lg border border-[#a6b6d1] px-4 text-sm font-medium hover:bg-white/10">
+            {admin ? "Go to client sign in" : "Go to administrator sign in"}
+          </Link>
         </section>
-        <SupabaseAuthUI onSuccess={() => setLocation("/dashboard")} />
+        <SupabaseAuthUI onSuccess={() => setLocation(links[audience], { replace: true })} />
       </main>
-      <footer className="border-t border-[#e4e4e7] bg-white px-6 py-6 text-center text-xs leading-6 text-[#728089]">Authorized accounts only · No public registration · Access activity may be recorded</footer>
+      <footer className="border-t border-[#e4e7ed] px-5 py-5 text-center text-xs text-[#49536b]">
+        Authorized accounts only · No public registration
+      </footer>
     </div>
   );
 }
