@@ -1,0 +1,21 @@
+{
+  "name": "hillstreet-identity",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check auth.mjs && node --check server.mjs"
+  },
+  "dependencies": {
+    "better-auth": "^1.7.0",
+    "@better-auth/oauth-provider": "^1.7.0",
+    "@better-auth/passkey": "^1.7.0",
+    "express": "^5.1.0",
+    "nodemailer": "^7.0.0",
+    "pg": "^8.16.0"
+  }
+}
