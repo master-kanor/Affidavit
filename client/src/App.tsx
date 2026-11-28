@@ -18,8 +18,11 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 
 function LoadingScreen() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#f3f5f6] text-sm text-[#66747c]">
-      Verifying authorization…
+    <div className="flex min-h-screen items-center justify-center bg-zinc-50 text-sm text-zinc-500">
+      <div className="flex items-center gap-2">
+        <span className="h-4 w-4 animate-spin rounded-full border-2 border-zinc-300 border-t-indigo-600" />
+        Verifying authorization…
+      </div>
     </div>
   );
 }
@@ -28,11 +31,11 @@ function AccessDenied({ message = "This account is not authorized to view this a
   const [, setLocation] = useLocation();
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#f3f5f6] px-6">
-      <div className="max-w-md border border-[#d4dde1] bg-[#fffdfa] p-8 text-center shadow-[0_12px_32px_rgba(30,44,52,0.06)]">
-        <h1 className="font-serif text-3xl font-semibold text-[#21313a]">Access denied</h1>
-        <p className="mt-3 text-sm leading-6 text-[#66747c]">{message}</p>
-        <button className="mt-6 bg-[#21313a] px-4 py-2.5 text-sm font-semibold text-white" onClick={() => setLocation("/")}>
+    <div className="flex min-h-screen items-center justify-center bg-zinc-50 px-6">
+      <div className="max-w-md rounded-xl border border-zinc-200 bg-white p-8 text-center shadow-sm">
+        <h1 className="text-2xl font-semibold tracking-tight text-zinc-900">Access denied</h1>
+        <p className="mt-3 text-sm leading-6 text-zinc-500">{message}</p>
+        <button className="mt-6 inline-flex items-center gap-2 rounded-md bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-800" onClick={() => setLocation("/")}>
           Return to portal
         </button>
       </div>

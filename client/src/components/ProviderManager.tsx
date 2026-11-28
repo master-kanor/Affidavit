@@ -112,14 +112,14 @@ export function ProviderManager() {
 
   return (
     <div className="space-y-5">
-      <section className="border border-[#ccd5da] bg-[#fffdfa] p-5 sm:p-6">
+      <section className="border border-[#e4e4e7] bg-[#ffffff] p-5 sm:p-6">
         <div className="flex items-start gap-3">
-          <span className="flex h-10 w-10 items-center justify-center border border-[#cdbb86] bg-[#fff8e6]">
-            <KeyRound className="h-5 w-5 text-[#8a6537]" />
+          <span className="flex h-10 w-10 items-center justify-center border border-[#a5b4fc] bg-[#eef2ff]">
+            <KeyRound className="h-5 w-5 text-[#4338ca]" />
           </span>
           <div>
             <h2 className="text-lg font-semibold">Add AI provider</h2>
-            <p className="mt-1 text-sm text-[#68767e]">
+            <p className="mt-1 text-sm text-[#71717a]">
               Keys are encrypted server-side and are never returned to the
               browser.
             </p>
@@ -129,7 +129,7 @@ export function ProviderManager() {
           <label className="text-xs font-semibold">
             Provider
             <select
-              className="mt-2 h-11 w-full border border-[#cbd4d8] bg-white px-3 text-sm"
+              className="mt-2 h-11 w-full border border-[#e4e4e7] bg-white px-3 text-sm"
               value={provider}
               onChange={event => setProvider(event.target.value as Provider)}
             >
@@ -191,7 +191,7 @@ export function ProviderManager() {
           </div>
         </div>
         {message && (
-          <p className="mt-4 border border-[#d8dfe2] bg-[#f5f6f6] p-3 text-sm text-[#526169]">
+          <p className="mt-4 border border-[#e4e4e7] bg-[#fafafa] p-3 text-sm text-[#526169]">
             {message}
           </p>
         )}
@@ -200,21 +200,21 @@ export function ProviderManager() {
         {connections.map(connection => (
           <article
             key={connection.id}
-            className="border border-[#ccd5da] bg-[#fffdfa] p-5"
+            className="border border-[#e4e4e7] bg-[#ffffff] p-5"
           >
             <div className="flex items-center justify-between">
               <ShieldCheck className="h-5 w-5 text-[#4f7a5a]" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#75838a]">
+              <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#71717a]">
                 {connection.status.replaceAll("_", " ")}
               </span>
             </div>
             <h3 className="mt-4 text-lg font-semibold">
               {labels[connection.provider]}
             </h3>
-            <p className="text-sm text-[#68767e]">
+            <p className="text-sm text-[#71717a]">
               {connection.display_name} · key {connection.key_fingerprint}
             </p>
-            <p className="mt-3 text-xs text-[#75838a]">
+            <p className="mt-3 text-xs text-[#71717a]">
               Priority {connection.priority} ·{" "}
               {connection.paid_backup
                 ? "Paid backup allowed"
@@ -241,7 +241,7 @@ export function ProviderManager() {
           </article>
         ))}
         {!connections.length && (
-          <div className="border border-dashed border-[#b9c4c9] p-8 text-center text-sm text-[#75838a]">
+          <div className="border border-dashed border-[#b9c4c9] p-8 text-center text-sm text-[#71717a]">
             No provider connections saved.
           </div>
         )}
