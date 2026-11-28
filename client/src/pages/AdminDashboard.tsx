@@ -58,12 +58,12 @@ function Metric({
   note: string;
 }) {
   return (
-    <div className="border border-[#ccd5da] bg-[#fffdfa] p-5">
-      <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#75838a]">
+    <div className="border border-[#e4e4e7] bg-[#ffffff] p-5">
+      <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#71717a]">
         {label}
       </p>
       <p className="mt-3 font-serif text-4xl font-semibold">{value}</p>
-      <p className="mt-2 text-xs text-[#75838a]">{note}</p>
+      <p className="mt-2 text-xs text-[#71717a]">{note}</p>
     </div>
   );
 }
@@ -169,9 +169,9 @@ export default function AdminDashboard() {
 
   return (
     <PortalShell active={section} onSelect={setSection}>
-      <div className="mb-7 flex flex-col justify-between gap-4 border-b border-[#cbd4d8] pb-6 sm:flex-row sm:items-end">
+      <div className="mb-7 flex flex-col justify-between gap-4 border-b border-[#e4e4e7] pb-6 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#8a6537]">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#4338ca]">
             {isOwner ? "Owner authority" : "Delegated administration"}
           </p>
           <h1 className="mt-2 font-serif text-4xl font-semibold">
@@ -185,14 +185,14 @@ export default function AdminDashboard() {
                     ? "AI case assistant"
                     : section[0].toUpperCase() + section.slice(1)}
           </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#68767e]">
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#71717a]">
             Owner authority remains protected at the database layer. Every
             access change is recorded in the audit log.
           </p>
         </div>
         <Button
           variant="outline"
-          className="gap-2 bg-[#fffdfa]"
+          className="gap-2 bg-[#ffffff]"
           onClick={() => void loadProfiles()}
         >
           <RefreshCw className="h-4 w-4" /> Refresh
@@ -226,35 +226,35 @@ export default function AdminDashboard() {
           <div className="mt-6 grid gap-4 lg:grid-cols-3">
             <button
               onClick={() => setSection("access")}
-              className="border border-[#ccd5da] bg-[#fffdfa] p-6 text-left hover:border-[#8e9ba2]"
+              className="border border-[#e4e4e7] bg-[#ffffff] p-6 text-left hover:border-[#a1a1aa]"
             >
-              <UserCog className="h-5 w-5 text-[#8a6537]" />
+              <UserCog className="h-5 w-5 text-[#4338ca]" />
               <h2 className="mt-5 text-lg font-semibold">Control access</h2>
-              <p className="mt-2 text-sm leading-6 text-[#68767e]">
+              <p className="mt-2 text-sm leading-6 text-[#71717a]">
                 Activate, disable, assign roles, and allow individual
                 capabilities.
               </p>
             </button>
             <button
               onClick={() => setSection("publishing")}
-              className="border border-[#ccd5da] bg-[#fffdfa] p-6 text-left hover:border-[#8e9ba2]"
+              className="border border-[#e4e4e7] bg-[#ffffff] p-6 text-left hover:border-[#a1a1aa]"
             >
-              <FileCheck2 className="h-5 w-5 text-[#8a6537]" />
+              <FileCheck2 className="h-5 w-5 text-[#4338ca]" />
               <h2 className="mt-5 text-lg font-semibold">
                 Publish to a dashboard
               </h2>
-              <p className="mt-2 text-sm leading-6 text-[#68767e]">
+              <p className="mt-2 text-sm leading-6 text-[#71717a]">
                 Send a notice, task, case link, document, or evidence
                 assignment.
               </p>
             </button>
             <button
               onClick={() => setSection("assistant")}
-              className="border border-[#ccd5da] bg-[#fffdfa] p-6 text-left hover:border-[#8e9ba2]"
+              className="border border-[#e4e4e7] bg-[#ffffff] p-6 text-left hover:border-[#a1a1aa]"
             >
-              <Bot className="h-5 w-5 text-[#8a6537]" />
+              <Bot className="h-5 w-5 text-[#4338ca]" />
               <h2 className="mt-5 text-lg font-semibold">AI assistant</h2>
-              <p className="mt-2 text-sm leading-6 text-[#68767e]">
+              <p className="mt-2 text-sm leading-6 text-[#71717a]">
                 Analyze only the authorized context supplied to the session.
               </p>
             </button>
@@ -263,8 +263,8 @@ export default function AdminDashboard() {
       )}
 
       {(section === "access" || section === "publishing") && (
-        <div className="grid min-h-[600px] overflow-hidden border border-[#cbd4d8] bg-[#fffdfa] lg:grid-cols-[320px_1fr]">
-          <aside className="border-b border-[#cbd4d8] bg-[#f5f6f6] lg:border-b-0 lg:border-r">
+        <div className="grid min-h-[600px] overflow-hidden border border-[#e4e4e7] bg-[#ffffff] lg:grid-cols-[320px_1fr]">
+          <aside className="border-b border-[#e4e4e7] bg-[#fafafa] lg:border-b-0 lg:border-r">
             <div className="p-4">
               <Input
                 placeholder="Search provisioned users"
@@ -285,14 +285,14 @@ export default function AdminDashboard() {
                       onClick={() => setSelectedId(row.user_id)}
                       className={`flex w-full items-center gap-3 border-t border-[#dde3e6] p-4 text-left ${selectedId === row.user_id ? "bg-white" : "hover:bg-white/70"}`}
                     >
-                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#21313a] text-xs font-bold text-white">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#09090b] text-xs font-bold text-white">
                         {(row.display_name || "U").slice(0, 1).toUpperCase()}
                       </span>
                       <span className="min-w-0">
                         <strong className="block truncate text-sm">
                           {row.display_name || "Unnamed account"}
                         </strong>
-                        <span className="text-[11px] uppercase tracking-[0.12em] text-[#75838a]">
+                        <span className="text-[11px] uppercase tracking-[0.12em] text-[#71717a]">
                           {row.role === "user" ? "Guest Reviewer" : row.role} ·{" "}
                           {row.status}
                         </span>
@@ -304,17 +304,17 @@ export default function AdminDashboard() {
           </aside>
           <section className="p-5 sm:p-7">
             {!selected ? (
-              <div className="flex h-full items-center justify-center text-sm text-[#75838a]">
+              <div className="flex h-full items-center justify-center text-sm text-[#71717a]">
                 Select an account to continue.
               </div>
             ) : section === "access" ? (
               <div>
-                <div className="flex flex-col justify-between gap-4 border-b border-[#d8dfe2] pb-6 sm:flex-row sm:items-center">
+                <div className="flex flex-col justify-between gap-4 border-b border-[#e4e4e7] pb-6 sm:flex-row sm:items-center">
                   <div>
                     <h2 className="text-xl font-semibold">
                       {selected.display_name || "Unnamed account"}
                     </h2>
-                    <p className="mt-1 font-mono text-xs text-[#75838a]">
+                    <p className="mt-1 font-mono text-xs text-[#71717a]">
                       {selected.user_id}
                     </p>
                   </div>
@@ -326,7 +326,7 @@ export default function AdminDashboard() {
                           status: e.target.value as ProfileRow["status"],
                         })
                       }
-                      className="min-h-10 border border-[#cbd4d8] bg-white px-3 text-sm"
+                      className="min-h-10 border border-[#e4e4e7] bg-white px-3 text-sm"
                     >
                       <option value="pending">Pending</option>
                       <option value="active">Active</option>
@@ -338,7 +338,7 @@ export default function AdminDashboard() {
                       onChange={e =>
                         patchSelected({ role: e.target.value as AppRole })
                       }
-                      className="min-h-10 border border-[#cbd4d8] bg-white px-3 text-sm disabled:opacity-60"
+                      className="min-h-10 border border-[#e4e4e7] bg-white px-3 text-sm disabled:opacity-60"
                     >
                       <option value="user">Guest Reviewer</option>
                       <option value="admin">Admin</option>
@@ -349,14 +349,14 @@ export default function AdminDashboard() {
                 <div className="mt-6 space-y-7">
                   {permissionGroups.map(group => (
                     <fieldset key={group.label}>
-                      <legend className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-[#8a6537]">
+                      <legend className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-[#4338ca]">
                         {group.label}
                       </legend>
                       <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
                         {group.keys.map(key => (
                           <label
                             key={key}
-                            className="flex min-h-12 items-center justify-between gap-3 border border-[#d8dfe2] bg-white px-4 text-sm capitalize"
+                            className="flex min-h-12 items-center justify-between gap-3 border border-[#e4e4e7] bg-white px-4 text-sm capitalize"
                           >
                             <span>{labelFor(key)}</span>
                             <input
@@ -365,7 +365,7 @@ export default function AdminDashboard() {
                               onChange={e =>
                                 patchSelected({}, { [key]: e.target.checked })
                               }
-                              className="h-4 w-4 accent-[#21313a]"
+                              className="h-4 w-4 accent-[#09090b]"
                             />
                           </label>
                         ))}
@@ -373,15 +373,15 @@ export default function AdminDashboard() {
                     </fieldset>
                   ))}
                 </div>
-                <div className="mt-8 flex items-center justify-between border-t border-[#d8dfe2] pt-5">
-                  <p className="text-xs text-[#75838a]">
+                <div className="mt-8 flex items-center justify-between border-t border-[#e4e4e7] pt-5">
+                  <p className="text-xs text-[#71717a]">
                     Changes take effect on the user’s next authorization
                     refresh.
                   </p>
                   <Button
                     disabled={saving}
                     onClick={() => void saveAccess()}
-                    className="gap-2 bg-[#21313a]"
+                    className="gap-2 bg-[#09090b]"
                   >
                     <Check className="h-4 w-4" /> Save access
                   </Button>
@@ -392,7 +392,7 @@ export default function AdminDashboard() {
                 <h2 className="text-xl font-semibold">
                   Publish to {selected.display_name || "selected user"}
                 </h2>
-                <p className="mt-2 text-sm leading-6 text-[#68767e]">
+                <p className="mt-2 text-sm leading-6 text-[#71717a]">
                   The item appears in this user’s private dashboard. Publishing
                   does not override evidence or case permissions.
                 </p>
@@ -409,7 +409,7 @@ export default function AdminDashboard() {
                         id="publish-type"
                         value={publishType}
                         onChange={event => setPublishType(event.target.value)}
-                        className="mt-2 min-h-10 w-full border border-[#cbd4d8] bg-white px-3 text-sm"
+                        className="mt-2 min-h-10 w-full border border-[#e4e4e7] bg-white px-3 text-sm"
                       >
                         <option value="notice">Notice</option>
                         <option value="task">Task</option>
@@ -461,7 +461,7 @@ export default function AdminDashboard() {
                     </label>
                     <textarea
                       id="publish-summary"
-                      className="mt-2 min-h-36 w-full border border-[#cbd4d8] bg-white p-3 text-sm outline-none focus:border-[#8a6537]"
+                      className="mt-2 min-h-36 w-full border border-[#e4e4e7] bg-white p-3 text-sm outline-none focus:border-[#4338ca]"
                       value={publishSummary}
                       onChange={e => setPublishSummary(e.target.value)}
                       placeholder="Explain what the user should review or acknowledge."
@@ -470,7 +470,7 @@ export default function AdminDashboard() {
                   <Button
                     disabled={saving || !publishTitle.trim()}
                     onClick={() => void publish()}
-                    className="gap-2 bg-[#21313a]"
+                    className="gap-2 bg-[#09090b]"
                   >
                     <Send className="h-4 w-4" /> Publish privately
                   </Button>
@@ -482,23 +482,23 @@ export default function AdminDashboard() {
       )}
 
       {section === "assistant" && (
-        <div className="grid min-h-[620px] overflow-hidden border border-[#cbd4d8] bg-[#fffdfa] lg:grid-cols-[1fr_300px]">
+        <div className="grid min-h-[620px] overflow-hidden border border-[#e4e4e7] bg-[#ffffff] lg:grid-cols-[1fr_300px]">
           <div className="flex flex-col">
             <div className="flex-1 p-6 sm:p-10">
               <div className="mx-auto max-w-xl text-center">
-                <span className="mx-auto flex h-12 w-12 items-center justify-center border border-[#cdbb86] bg-[#fff8e6]">
-                  <Bot className="h-5 w-5 text-[#8a6537]" />
+                <span className="mx-auto flex h-12 w-12 items-center justify-center border border-[#a5b4fc] bg-[#eef2ff]">
+                  <Bot className="h-5 w-5 text-[#4338ca]" />
                 </span>
                 <h2 className="mt-5 font-serif text-3xl font-semibold">
                   Ask about authorized case material
                 </h2>
-                <p className="mt-3 text-sm leading-6 text-[#68767e]">
+                <p className="mt-3 text-sm leading-6 text-[#71717a]">
                   AI output is a working aid, never verified evidence, legal
                   advice, or an authority finding.
                 </p>
               </div>
             </div>
-            <div className="border-t border-[#d8dfe2] p-4">
+            <div className="border-t border-[#e4e4e7] p-4">
               <div className="mx-auto flex max-w-3xl gap-2">
                 <Input
                   placeholder="AI provider connection required before messages can be sent"
@@ -510,17 +510,17 @@ export default function AdminDashboard() {
               </div>
             </div>
           </div>
-          <aside className="border-t border-[#d8dfe2] bg-[#f5f6f6] p-5 lg:border-l lg:border-t-0">
+          <aside className="border-t border-[#e4e4e7] bg-[#fafafa] p-5 lg:border-l lg:border-t-0">
             <h3 className="text-xs font-bold uppercase tracking-[0.14em]">
               Assistant controls
             </h3>
-            <p className="mt-4 text-sm leading-6 text-[#68767e]">
+            <p className="mt-4 text-sm leading-6 text-[#71717a]">
               Configure a server-side AI provider in Integrations. API keys are
               never stored in the browser.
             </p>
-            <div className="mt-5 border border-[#d8dfe2] bg-white p-4">
+            <div className="mt-5 border border-[#e4e4e7] bg-white p-4">
               <LockKeyhole className="h-4 w-4 text-[#4f7a5a]" />
-              <p className="mt-2 text-xs leading-5 text-[#68767e]">
+              <p className="mt-2 text-xs leading-5 text-[#71717a]">
                 Permission required: <strong>ask AI</strong>
               </p>
             </div>
@@ -532,8 +532,8 @@ export default function AdminDashboard() {
 
       {section === "settings" && (
         <div className="grid gap-5 lg:grid-cols-2">
-          <div className="border border-[#ccd5da] bg-[#fffdfa] p-6">
-            <Settings className="h-5 w-5 text-[#8a6537]" />
+          <div className="border border-[#e4e4e7] bg-[#ffffff] p-6">
+            <Settings className="h-5 w-5 text-[#4338ca]" />
             <h2 className="mt-5 text-lg font-semibold">Portal policy</h2>
             <dl className="mt-5 space-y-4 text-sm">
               <div className="flex justify-between border-b pb-3">
@@ -550,10 +550,10 @@ export default function AdminDashboard() {
               </div>
             </dl>
           </div>
-          <div className="border border-[#ccd5da] bg-[#fffdfa] p-6">
+          <div className="border border-[#e4e4e7] bg-[#ffffff] p-6">
             <ShieldCheck className="h-5 w-5 text-[#4f7a5a]" />
             <h2 className="mt-5 text-lg font-semibold">Authority boundaries</h2>
-            <p className="mt-3 text-sm leading-6 text-[#68767e]">
+            <p className="mt-3 text-sm leading-6 text-[#71717a]">
               Only the Owner can assign administrative or owner roles. Admins
               can manage User permissions and publish assigned material. Users
               cannot grant themselves access.

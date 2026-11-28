@@ -113,17 +113,17 @@ function Header({
 }) {
   const [, setLocation] = useLocation();
   return (
-    <header className="sticky top-0 z-40 border-b border-[#d6dde2] bg-[#f3f5f6]/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-[#e4e4e7] bg-[#fafafa]/95 backdrop-blur">
       <div className="mx-auto flex max-w-[1480px] items-center justify-between gap-4 px-5 py-4 lg:px-8">
         <button
           className="flex items-center gap-3 text-left"
           onClick={() => setLocation("/")}
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#21313a] text-[#f4efe7] shadow-sm">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#09090b] text-[#f4efe7] shadow-sm">
             <BookOpen className="h-5 w-5" />
           </div>
           <div>
-            <div className="text-sm font-bold tracking-[0.2em] text-[#21313a]">
+            <div className="text-sm font-bold tracking-[0.2em] text-[#09090b]">
               MASTER KANOR
             </div>
             <div className="text-[11px] uppercase tracking-[0.12em] text-[#64717a]">
@@ -131,12 +131,12 @@ function Header({
             </div>
           </div>
         </button>
-        <nav className="hidden items-center gap-1 rounded-xl border border-[#d6dde2] bg-white p-1 md:flex">
+        <nav className="hidden items-center gap-1 rounded-xl border border-[#e4e4e7] bg-white p-1 md:flex">
           {(["text", "evidence", "documentary"] as Mode[]).map(item => (
             <button
               key={item}
               onClick={() => setMode(item)}
-              className={`rounded-lg px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition ${mode === item ? "bg-[#21313a] text-white" : "text-[#61707a] hover:bg-[#edf0f2]"}`}
+              className={`rounded-lg px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition ${mode === item ? "bg-[#09090b] text-white" : "text-[#61707a] hover:bg-[#f4f4f5]"}`}
             >
               {item === "text"
                 ? "Official text"
@@ -148,28 +148,28 @@ function Header({
         </nav>
         <div className="flex items-center gap-2 text-xs text-[#5d6b74]">
           {manager ? (
-            <span className="hidden items-center gap-1.5 rounded-full bg-[#e6efe8] px-3 py-1.5 font-semibold text-[#356044] sm:flex">
+            <span className="hidden items-center gap-1.5 rounded-full bg-[#f0fdf4] px-3 py-1.5 font-semibold text-[#356044] sm:flex">
               <LockKeyhole className="h-3.5 w-3.5" /> Owner/Admin edit mode
             </span>
           ) : (
-            <span className="hidden items-center gap-1.5 rounded-full bg-[#edf0f2] px-3 py-1.5 font-semibold sm:flex">
+            <span className="hidden items-center gap-1.5 rounded-full bg-[#f4f4f5] px-3 py-1.5 font-semibold sm:flex">
               <UserRound className="h-3.5 w-3.5" /> Guest review
             </span>
           )}
-          <span className="rounded-full bg-[#e6efe8] px-2.5 py-1.5 font-semibold text-[#356044] md:hidden">
+          <span className="rounded-full bg-[#f0fdf4] px-2.5 py-1.5 font-semibold text-[#356044] md:hidden">
             Private
           </span>
         </div>
       </div>
       <nav
-        className="mx-5 mb-4 grid grid-cols-3 gap-1 rounded-xl border border-[#d6dde2] bg-white p-1 md:hidden"
+        className="mx-5 mb-4 grid grid-cols-3 gap-1 rounded-xl border border-[#e4e4e7] bg-white p-1 md:hidden"
         aria-label="Case views"
       >
         {(["text", "evidence", "documentary"] as Mode[]).map(item => (
           <button
             key={item}
             onClick={() => setMode(item)}
-            className={`min-h-11 rounded-lg px-2 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] ${mode === item ? "bg-[#21313a] text-white" : "text-[#61707a]"}`}
+            className={`min-h-11 rounded-lg px-2 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] ${mode === item ? "bg-[#09090b] text-white" : "text-[#61707a]"}`}
           >
             {item === "text"
               ? "Official"
@@ -195,13 +195,13 @@ function SourceText({
       <div className="flex flex-wrap items-center gap-2">
         <ProvenanceBadge>{section.badge || "SOURCE TEXT"}</ProvenanceBadge>
         {section.sourceLabel && (
-          <span className="text-xs text-[#78848b]">{section.sourceLabel}</span>
+          <span className="text-xs text-[#71717a]">{section.sourceLabel}</span>
         )}
       </div>
-      <div className="space-y-3 text-[15px] leading-8 text-[#26343d]">
+      <div className="space-y-3 text-[15px] leading-8 text-[#18181b]">
         {section.sourceText.map((paragraph, index) => (
           <p key={`${section.id}-paragraph-${index}`}>
-            <span className="mr-2 text-xs font-bold tracking-[0.16em] text-[#9a6b32]">
+            <span className="mr-2 text-xs font-bold tracking-[0.16em] text-[#4338ca]">
               {paragraph.number || ""}
             </span>
             {paragraph.text}
@@ -233,22 +233,22 @@ function SectionHeading({
       className="flex w-full items-center justify-between gap-4 border-b border-[#dfe4e7] px-5 py-5 text-left lg:px-8"
     >
       <div className="flex min-w-0 items-start gap-4">
-        <span className="mt-0.5 flex h-9 min-w-9 items-center justify-center rounded-full bg-[#21313a] px-2 text-xs font-bold text-white">
+        <span className="mt-0.5 flex h-9 min-w-9 items-center justify-center rounded-full bg-[#09090b] px-2 text-xs font-bold text-white">
           {section.number.replace("§ ", "") || "—"}
         </span>
         <div className="min-w-0">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9a6b32]">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#4338ca]">
             {section.sourceLabel || "Case resource"}
           </div>
-          <h2 className="mt-1 text-xl font-semibold text-[#21313a]">
+          <h2 className="mt-1 text-xl font-semibold text-[#09090b]">
             {section.title}
           </h2>
         </div>
       </div>
       {expanded ? (
-        <ChevronUp className="h-5 w-5 flex-none text-[#74818a]" />
+        <ChevronUp className="h-5 w-5 flex-none text-[#71717a]" />
       ) : (
-        <ChevronDown className="h-5 w-5 flex-none text-[#74818a]" />
+        <ChevronDown className="h-5 w-5 flex-none text-[#71717a]" />
       )}
     </button>
   );
@@ -277,8 +277,8 @@ function EvidenceCard({
   onUpload: (id: string, file: File) => void;
 }) {
   return (
-    <div className="group overflow-hidden rounded-2xl border border-[#d7dfe3] bg-[#fafbfb] shadow-[0_8px_24px_rgba(30,44,52,0.05)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(30,44,52,0.1)]">
-      <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#e9edef]">
+    <div className="group overflow-hidden rounded-2xl border border-[#d7dfe3] bg-[#fafafa] shadow-[0_8px_24px_rgba(30,44,52,0.05)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(30,44,52,0.1)]">
+      <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#f4f4f5]">
         {upload ? (
           <img
             src={upload.url}
@@ -303,13 +303,13 @@ function EvidenceCard({
       </div>
       <div className="space-y-3 p-4">
         <div>
-          <h3 className="font-semibold text-[#26343d]">{item.title}</h3>
-          <p className="mt-1 text-xs leading-5 text-[#78848b]">
+          <h3 className="font-semibold text-[#18181b]">{item.title}</h3>
+          <p className="mt-1 text-xs leading-5 text-[#71717a]">
             Evidence ID: {item.id}
           </p>
         </div>
         <div className="flex items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#7b6952]">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#52525b]">
             <Link2 className="h-3.5 w-3.5" />{" "}
             {mappingStatus === "accepted"
               ? "Approved mapping"
@@ -321,13 +321,13 @@ function EvidenceCard({
             <button
               type="button"
               onClick={onAcceptMapping}
-              className="rounded-lg bg-[#e6efe8] px-2.5 py-1.5 text-xs font-semibold text-[#356044] hover:bg-[#d8e8dc]"
+              className="rounded-lg bg-[#f0fdf4] px-2.5 py-1.5 text-xs font-semibold text-[#356044] hover:bg-[#d8e8dc]"
             >
               Accept
             </button>
           )}
           {manager && (
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#cfd8dd] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#41515a] hover:bg-[#f1f3f4]">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#cfd8dd] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#41515a] hover:bg-[#f4f4f5]">
               <Upload className="h-3.5 w-3.5" /> Upload
               <input
                 type="file"
@@ -372,11 +372,11 @@ function EvidenceGalleryBlock({
             const file = event.dataTransfer.files?.[0];
             if (file) onUpload(`${gallery.id}-${Date.now()}`, file);
           }}
-          className="rounded-2xl border border-[#d9e0e4] bg-[#f7f8f8] p-4 lg:p-5"
+          className="rounded-2xl border border-[#d9e0e4] bg-[#fafafa] p-4 lg:p-5"
         >
           <div className="mb-4 flex items-center justify-between gap-3">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#9a6b32]">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#4338ca]">
                 <LayoutGrid className="h-4 w-4" /> Related evidence gallery
               </div>
               <h3 className="mt-1 text-base font-semibold text-[#2b3a43]">
@@ -402,7 +402,7 @@ function EvidenceGalleryBlock({
             ))}
           </div>
           {manager && (
-            <label className="mt-4 flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-[#c7d1d6] bg-white px-4 py-4 text-sm font-semibold text-[#56656e] hover:bg-[#f1f3f4]">
+            <label className="mt-4 flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-[#c7d1d6] bg-white px-4 py-4 text-sm font-semibold text-[#56656e] hover:bg-[#f4f4f5]">
               <ImagePlus className="h-4 w-4" /> Add evidence image or document
               <input
                 type="file"
@@ -428,7 +428,7 @@ function VideoGallery() {
       {videoEvidence.map(video => (
         <article
           key={video.id}
-          className="overflow-hidden rounded-2xl border border-[#d7dfe3] bg-[#fafbfb]"
+          className="overflow-hidden rounded-2xl border border-[#d7dfe3] bg-[#fafafa]"
         >
           <button
             className="relative block aspect-video w-full overflow-hidden bg-[#17252d]"
@@ -452,7 +452,7 @@ function VideoGallery() {
                   loading="lazy"
                 />
                 <span className="absolute inset-0 flex items-center justify-center">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/95 text-[#21313a] shadow-lg">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/95 text-[#09090b] shadow-lg">
                     <Play className="ml-1 h-6 w-6 fill-current" />
                   </span>
                 </span>
@@ -460,13 +460,13 @@ function VideoGallery() {
             )}
           </button>
           <div className="space-y-2 p-4">
-            <h3 className="font-semibold text-[#26343d]">{video.title}</h3>
-            <p className="text-xs text-[#78848b]">{video.sub}</p>
+            <h3 className="font-semibold text-[#18181b]">{video.title}</h3>
+            <p className="text-xs text-[#71717a]">{video.sub}</p>
             <a
               href={`https://www.youtube.com/watch?v=${video.id}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9a6b32] hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4338ca] hover:underline"
             >
               Open on YouTube <ExternalLink className="h-3.5 w-3.5" />
             </a>
@@ -481,16 +481,16 @@ function TextOnlyView() {
   const canonicalCase = useCaseWorkspace();
   return (
     <div className="mx-auto max-w-[980px] space-y-5">
-      <div className="rounded-2xl border border-[#d4dde1] bg-[#fffdfa] p-6 shadow-[0_12px_40px_rgba(30,44,52,0.07)] lg:p-10">
+      <div className="rounded-2xl border border-[#e4e4e7] bg-[#ffffff] p-6 shadow-[0_12px_40px_rgba(30,44,52,0.07)] lg:p-10">
         <div className="mb-8 border-b border-[#dfe4e7] pb-8">
           <ProvenanceBadge>OFFICIAL TEXT ONLY</ProvenanceBadge>
-          <h1 className="mt-4 font-serif text-4xl font-semibold text-[#21313a]">
+          <h1 className="mt-4 font-serif text-4xl font-semibold text-[#09090b]">
             AFFIDAVIT OF EVIDENCE
           </h1>
-          <p className="mt-2 text-sm uppercase tracking-[0.14em] text-[#78848b]">
+          <p className="mt-2 text-sm uppercase tracking-[0.14em] text-[#71717a]">
             {canonicalCase.case.affiant} · Source-preserving view
           </p>
-          <div className="mt-5 flex gap-3 rounded-xl border border-[#eadfce] bg-[#fbf6ee] p-4 text-sm leading-6 text-[#66553f]">
+          <div className="mt-5 flex gap-3 rounded-xl border border-[#e4e4e7] bg-[#fafafa] p-4 text-sm leading-6 text-[#66553f]">
             <Info className="mt-0.5 h-4 w-4 flex-none" />
             <p>
               Only approved/source affidavit text appears here. Evidence
@@ -505,11 +505,11 @@ function TextOnlyView() {
             className="border-b border-[#e5e9eb] py-8 last:border-b-0"
           >
             <div className="mb-5 flex items-start gap-4">
-              <div className="text-xs font-bold uppercase tracking-[0.15em] text-[#9a6b32]">
+              <div className="text-xs font-bold uppercase tracking-[0.15em] text-[#4338ca]">
                 {section.number || "REFERENCE"}
               </div>
               <div>
-                <h2 className="text-2xl font-semibold text-[#21313a]">
+                <h2 className="text-2xl font-semibold text-[#09090b]">
                   {section.title}
                 </h2>
                 <p className="mt-1 text-xs text-[#7b878e]">
@@ -561,13 +561,13 @@ function EvidenceView({
     });
   return (
     <div className="mx-auto max-w-[1180px] space-y-5">
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#d4dde1] bg-[#fffdfa] p-6 shadow-[0_12px_40px_rgba(30,44,52,0.07)] lg:flex-row lg:items-end lg:p-8">
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#e4e4e7] bg-[#ffffff] p-6 shadow-[0_12px_40px_rgba(30,44,52,0.07)] lg:flex-row lg:items-end lg:p-8">
         <div>
           <ProvenanceBadge>WITH EVIDENCE</ProvenanceBadge>
-          <h1 className="mt-4 font-serif text-4xl font-semibold text-[#21313a]">
+          <h1 className="mt-4 font-serif text-4xl font-semibold text-[#09090b]">
             Affidavit with Evidence
           </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#66747c]">
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#71717a]">
             Each approved/source text block is immediately followed by its
             mapped gallery, supporting links, and review metadata. No
             relationship is treated as verified automatically.
@@ -586,7 +586,7 @@ function EvidenceView({
       {visibleSections.map(section => (
         <article
           key={section.id}
-          className="overflow-hidden rounded-2xl border border-[#d4dde1] bg-[#fffdfa] shadow-[0_10px_32px_rgba(30,44,52,0.05)]"
+          className="overflow-hidden rounded-2xl border border-[#e4e4e7] bg-[#ffffff] shadow-[0_10px_32px_rgba(30,44,52,0.05)]"
         >
           <SectionHeading
             section={section}
@@ -605,30 +605,30 @@ function EvidenceView({
                 onUpload={onUpload}
               />
               <div className="grid gap-4 lg:grid-cols-3">
-                <div className="rounded-xl border border-[#e1e6e8] bg-[#f7f8f8] p-4">
-                  <div className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#7b6952]">
+                <div className="rounded-xl border border-[#f4f4f5] bg-[#fafafa] p-4">
+                  <div className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#52525b]">
                     Related testimony
                   </div>
-                  <p className="mt-2 text-sm leading-6 text-[#4c5a62]">
+                  <p className="mt-2 text-sm leading-6 text-[#3f3f46]">
                     The source testimony above is the authoritative text for
                     this section. Separate testimony records remain available
                     for approved mapping.
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#e1e6e8] bg-[#f7f8f8] p-4">
-                  <div className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#7b6952]">
+                <div className="rounded-xl border border-[#f4f4f5] bg-[#fafafa] p-4">
+                  <div className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#52525b]">
                     Timeline
                   </div>
-                  <p className="mt-2 text-sm leading-6 text-[#4c5a62]">
+                  <p className="mt-2 text-sm leading-6 text-[#3f3f46]">
                     Timeline relationship: needs review unless an approved event
                     is linked in the case database.
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#e1e6e8] bg-[#f7f8f8] p-4">
-                  <div className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#7b6952]">
+                <div className="rounded-xl border border-[#f4f4f5] bg-[#fafafa] p-4">
+                  <div className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#52525b]">
                     Source references
                   </div>
-                  <p className="mt-2 text-sm leading-6 text-[#4c5a62]">
+                  <p className="mt-2 text-sm leading-6 text-[#3f3f46]">
                     {section.sourceLabel || "Supplied case source"}
                   </p>
                   {section.links.map(link => (
@@ -637,7 +637,7 @@ function EvidenceView({
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-2 block truncate text-xs font-semibold text-[#9a6b32] hover:underline"
+                      className="mt-2 block truncate text-xs font-semibold text-[#4338ca] hover:underline"
                     >
                       {link.url}
                     </a>
@@ -649,15 +649,15 @@ function EvidenceView({
         </article>
       ))}
       {visibleSections.some(section => section.id === "s-video") && (
-        <section className="rounded-2xl border border-[#d4dde1] bg-[#fffdfa] p-5 shadow-[0_10px_32px_rgba(30,44,52,0.05)] lg:p-8">
+        <section className="rounded-2xl border border-[#e4e4e7] bg-[#ffffff] p-5 shadow-[0_10px_32px_rgba(30,44,52,0.05)] lg:p-8">
           <div className="mb-5 flex items-start justify-between gap-4">
             <div>
               <ProvenanceBadge>EXTERNAL VIDEO REFERENCES</ProvenanceBadge>
-              <h2 className="mt-3 text-2xl font-semibold text-[#21313a]">
+              <h2 className="mt-3 text-2xl font-semibold text-[#09090b]">
                 Video Evidence Gallery — YouTube Call for Justice
               </h2>
             </div>
-            <span className="rounded-full bg-[#edf0f2] px-3 py-1 text-xs font-semibold text-[#65737b]">
+            <span className="rounded-full bg-[#f4f4f5] px-3 py-1 text-xs font-semibold text-[#65737b]">
               {videoEvidence.length} videos
             </span>
           </div>
@@ -689,14 +689,14 @@ function DocumentaryView() {
   ];
   return (
     <div className="mx-auto max-w-[1180px] space-y-5">
-      <div className="rounded-2xl border border-[#d4dde1] bg-[#fffdfa] p-6 shadow-[0_12px_40px_rgba(30,44,52,0.07)] lg:p-8">
+      <div className="rounded-2xl border border-[#e4e4e7] bg-[#ffffff] p-6 shadow-[0_12px_40px_rgba(30,44,52,0.07)] lg:p-8">
         <ProvenanceBadge>DOCUMENTARY WORKSPACE</ProvenanceBadge>
         <div className="mt-4 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
-            <h1 className="font-serif text-4xl font-semibold text-[#21313a]">
+            <h1 className="font-serif text-4xl font-semibold text-[#09090b]">
               Video Documentation
             </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#66747c]">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#71717a]">
               A traceable editorial workspace driven by canonical sections and
               approved evidence references. Narration and ordering below are
               proposals, not legal findings.
@@ -706,7 +706,7 @@ function DocumentaryView() {
             <Button variant="outline" className="gap-2">
               <FolderOpen className="h-4 w-4" /> Open workspace
             </Button>
-            <Button className="gap-2 bg-[#21313a] hover:bg-[#344a56]">
+            <Button className="gap-2 bg-[#09090b] hover:bg-[#18181b]">
               <Film className="h-4 w-4" /> Review export
             </Button>
           </div>
@@ -715,19 +715,19 @@ function DocumentaryView() {
       {chapters.map((chapter, index) => (
         <Card
           key={chapter.title}
-          className="overflow-hidden border-[#d4dde1] bg-[#fffdfa] shadow-[0_10px_32px_rgba(30,44,52,0.05)]"
+          className="overflow-hidden border-[#e4e4e7] bg-[#ffffff] shadow-[0_10px_32px_rgba(30,44,52,0.05)]"
         >
           <div className="flex items-start gap-4 border-b border-[#e2e7e9] p-5 lg:p-7">
             <div className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-[#eadcc8] text-sm font-bold text-[#76552e]">
               0{index + 1}
             </div>
             <div>
-              <h2 className="text-xl font-semibold text-[#21313a]">
+              <h2 className="text-xl font-semibold text-[#09090b]">
                 {chapter.title}
               </h2>
-              <p className="mt-1 text-sm text-[#78848b]">{chapter.note}</p>
+              <p className="mt-1 text-sm text-[#71717a]">{chapter.note}</p>
             </div>
-            <span className="ml-auto hidden rounded-full bg-[#fbf3e8] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#8a6537] sm:block">
+            <span className="ml-auto hidden rounded-full bg-[#fbf3e8] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#4338ca] sm:block">
               AI suggestion · needs approval
             </span>
           </div>
@@ -735,9 +735,9 @@ function DocumentaryView() {
             {chapter.sections.map(section => (
               <div
                 key={section.id}
-                className="rounded-xl border border-[#dfe5e7] bg-[#f7f8f8] p-4"
+                className="rounded-xl border border-[#dfe5e7] bg-[#fafafa] p-4"
               >
-                <div className="text-[10px] font-bold uppercase tracking-[0.13em] text-[#9a6b32]">
+                <div className="text-[10px] font-bold uppercase tracking-[0.13em] text-[#4338ca]">
                   {section.number || "Reference"}
                 </div>
                 <h3 className="mt-1 font-semibold text-[#2d3d46]">
@@ -785,10 +785,10 @@ function ExportTools({
   };
   if (!canonicalCase.access.canExport) return null;
   return (
-    <div className="rounded-2xl border border-[#d4dde1] bg-[#eef2f3] p-5">
+    <div className="rounded-2xl border border-[#e4e4e7] bg-[#eef2f3] p-5">
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
         <div>
-          <div className="flex items-center gap-2 text-sm font-semibold text-[#21313a]">
+          <div className="flex items-center gap-2 text-sm font-semibold text-[#09090b]">
             <Archive className="h-4 w-4" /> Controlled exports
           </div>
           <p className="mt-1 text-xs leading-5 text-[#6b7880]">
@@ -862,10 +862,10 @@ function CaseReviewContent() {
   const handleAcceptMapping = (id: string) =>
     setMappingStatus(current => ({ ...current, [id]: "accepted" }));
   return (
-    <div className="min-h-screen bg-[#f3f5f6] text-[#21313a]">
+    <div className="min-h-screen bg-[#fafafa] text-[#09090b]">
       <Header mode={mode} setMode={setMode} manager={manager} />
       <main>
-        <section className="relative overflow-hidden border-b border-[#d6dde2] bg-[#21313a] text-white">
+        <section className="relative overflow-hidden border-b border-[#e4e4e7] bg-[#09090b] text-white">
           <div
             className="absolute inset-0 opacity-20"
             style={{
@@ -887,13 +887,13 @@ function CaseReviewContent() {
               <h1 className="max-w-4xl font-serif text-4xl font-semibold leading-tight md:text-6xl">
                 {canonicalCase.case.title}
               </h1>
-              <p className="mt-5 max-w-3xl text-sm leading-7 text-[#c8d1d5] md:text-base">
+              <p className="mt-5 max-w-3xl text-sm leading-7 text-[#d4d4d8] md:text-base">
                 {canonicalCase.case.subtitle}
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <button
                   onClick={() => setMode("evidence")}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#e5c18f] px-5 py-3 text-sm font-bold text-[#21313a] transition hover:bg-[#efd2aa]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#e5c18f] px-5 py-3 text-sm font-bold text-[#09090b] transition hover:bg-[#efd2aa]"
                 >
                   Review affidavit with evidence{" "}
                   <ArrowRight className="h-4 w-4" />
@@ -911,14 +911,14 @@ function CaseReviewContent() {
         <div className="mx-auto max-w-[1480px] px-5 py-8 lg:px-8">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="text-xs font-bold uppercase tracking-[0.18em] text-[#9a6b32]">
+              <div className="text-xs font-bold uppercase tracking-[0.18em] text-[#4338ca]">
                 {mode === "text"
                   ? "Canonical text"
                   : mode === "evidence"
                     ? "Section-aligned review"
                     : "Editorial planning"}
               </div>
-              <p className="mt-1 text-sm text-[#74818a]">
+              <p className="mt-1 text-sm text-[#71717a]">
                 {manager
                   ? "Owner/Admin controls are available for local mapping and upload review."
                   : "Read-only guest review. Only authorized material should be exposed in production."}
@@ -927,19 +927,19 @@ function CaseReviewContent() {
             <div className="flex flex-wrap gap-2">
               <button
                 onClick={() => setMode("text")}
-                className={`rounded-lg px-3 py-2 text-xs font-semibold ${mode === "text" ? "bg-[#21313a] text-white" : "bg-white text-[#586872]"}`}
+                className={`rounded-lg px-3 py-2 text-xs font-semibold ${mode === "text" ? "bg-[#09090b] text-white" : "bg-white text-[#52525b]"}`}
               >
                 Text only
               </button>
               <button
                 onClick={() => setMode("evidence")}
-                className={`rounded-lg px-3 py-2 text-xs font-semibold ${mode === "evidence" ? "bg-[#21313a] text-white" : "bg-white text-[#586872]"}`}
+                className={`rounded-lg px-3 py-2 text-xs font-semibold ${mode === "evidence" ? "bg-[#09090b] text-white" : "bg-white text-[#52525b]"}`}
               >
                 With evidence
               </button>
               <button
                 onClick={() => setMode("documentary")}
-                className={`rounded-lg px-3 py-2 text-xs font-semibold ${mode === "documentary" ? "bg-[#21313a] text-white" : "bg-white text-[#586872]"}`}
+                className={`rounded-lg px-3 py-2 text-xs font-semibold ${mode === "documentary" ? "bg-[#09090b] text-white" : "bg-white text-[#52525b]"}`}
               >
                 Documentary
               </button>
@@ -963,7 +963,7 @@ function CaseReviewContent() {
           </div>
         </div>
       </main>
-      <footer className="border-t border-[#d6dde2] bg-[#e9edef] px-5 py-8 text-center text-xs leading-6 text-[#6f7d84]">
+      <footer className="border-t border-[#e4e4e7] bg-[#f4f4f5] px-5 py-8 text-center text-xs leading-6 text-[#6f7d84]">
         <p>{canonicalCase.case.sourceIntegrityNote}</p>
         <p className="mt-2">
           AI suggestions and relationship mappings require Owner/Admin review;
@@ -978,18 +978,18 @@ export default function CaseReview() {
   const { data, isLoading, error } = useCaseWorkspaceQuery("master-kanor-case");
   if (isLoading)
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f3f5f6] text-sm text-[#66747c]">
+      <div className="flex min-h-screen items-center justify-center bg-[#fafafa] text-sm text-[#71717a]">
         Loading authorized case workspace…
       </div>
     );
   if (error || !data)
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f3f5f6] px-6">
-        <div className="max-w-md border border-[#d4dde1] bg-[#fffdfa] p-8 text-center">
-          <h1 className="font-serif text-3xl font-semibold text-[#21313a]">
+      <div className="flex min-h-screen items-center justify-center bg-[#fafafa] px-6">
+        <div className="max-w-md border border-[#e4e4e7] bg-[#ffffff] p-8 text-center">
+          <h1 className="font-serif text-3xl font-semibold text-[#09090b]">
             Workspace unavailable
           </h1>
-          <p className="mt-3 text-sm leading-6 text-[#66747c]">
+          <p className="mt-3 text-sm leading-6 text-[#71717a]">
             {error ?? "The authorized case workspace could not be loaded."}
           </p>
         </div>
