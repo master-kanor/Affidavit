@@ -88,7 +88,7 @@ function ProtectedComponentShowcaseRoute() {
   return <ComponentShowcase />;
 }
 
-function ProtectedAdminRoute({ outreach = false }: { outreach?: boolean } = {}) {
+function ProtectedManagementRoute({ outreach = false }: { outreach?: boolean }) {
   const { user, isLoading: authLoading } = useAuth();
   const { isLoading: authorizationLoading, isAdmin, isOwner } = useAuthorization();
 
@@ -100,8 +100,12 @@ function ProtectedAdminRoute({ outreach = false }: { outreach?: boolean } = {}) 
   return outreach ? <OutreachWorkspace /> : <AdminDashboard />;
 }
 
+function ProtectedAdminRoute() {
+  return <ProtectedManagementRoute />;
+}
+
 function ProtectedOutreachRoute() {
-  return <ProtectedAdminRoute outreach />;
+  return <ProtectedManagementRoute outreach />;
 }
 
 function Router() {
