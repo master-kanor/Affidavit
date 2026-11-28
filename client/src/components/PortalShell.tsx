@@ -6,6 +6,7 @@ import {
   FileCheck2,
   FolderLock,
   LayoutDashboard,
+  GitBranch,
   LogOut,
   Menu,
   Plug,
@@ -111,6 +112,16 @@ export function PortalShell({
             {!collapsed && label}
           </button>
         ))}
+        {manager && (
+          <button
+            onClick={() => setLocation("/outreach")}
+            title={collapsed ? "Outreach workflows" : undefined}
+            className="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium text-zinc-300 hover:bg-zinc-800 hover:text-white"
+          >
+            <GitBranch className="h-4.5 w-4.5 shrink-0" />
+            {!collapsed && "Outreach workflows"}
+          </button>
+        )}
         <div className="my-3 border-t border-white/10" />
         {(manager || can("can_view_dossier")) && (
           <button

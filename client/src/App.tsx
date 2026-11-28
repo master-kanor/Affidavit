@@ -10,6 +10,7 @@ import { useAuth } from "./hooks/useAuth";
 import { useAuthorization } from "./hooks/useAuthorization";
 
 const Home = lazy(() => import("./pages/Home"));
+const OutreachWorkspace = lazy(() => import("./pages/OutreachWorkspace"));
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 const UserDashboard = lazy(() => import("./pages/UserDashboard"));
 const CaseReview = lazy(() => import("./pages/CaseReview"));
@@ -87,7 +88,7 @@ function ProtectedComponentShowcaseRoute() {
   return <ComponentShowcase />;
 }
 
-function ProtectedAdminRoute() {
+function ProtectedManagementRoute({ outreach = false }: { outreach?: boolean }) {
   const { user, isLoading: authLoading } = useAuth();
   const { isLoading: authorizationLoading, isAdmin, isOwner } = useAuthorization();
 
@@ -96,7 +97,15 @@ function ProtectedAdminRoute() {
   if (!isAdmin && !isOwner) {
     return <AccessDenied message="Administrative access is restricted to Owner and Admin accounts." />;
   }
-  return <AdminDashboard />;
+  return outreach ? <OutreachWorkspace /> : <AdminDashboard />;
+}
+
+function ProtectedAdminRoute() {
+  return <ProtectedManagementRoute />;
+}
+
+function ProtectedOutreachRoute() {
+  return <ProtectedManagementRoute outreach />;
 }
 
 function Router() {
@@ -115,6 +124,7 @@ function Router() {
         <Route path="/evidence" component={ProtectedEvidenceRoute} />
         <Route path="/evidence-dossier" component={ProtectedEvidenceRoute} />
         <Route path="/components" component={ProtectedComponentShowcaseRoute} />
+        <Route path="/outreach" component={ProtectedOutreachRoute} />
         <Route path="/admin" component={ProtectedAdminRoute} />
         <Route path="/404" component={NotFound} />
         <Route component={NotFound} />
