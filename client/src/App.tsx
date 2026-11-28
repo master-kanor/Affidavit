@@ -64,6 +64,30 @@ function RoleDestination() {
   return profile.role === "owner" || profile.role === "admin" ? <AdminDashboard /> : <UserDashboard />;
 }
 
+function ClientSignIn() {
+  return <Auth audience="client" />;
+}
+
+function AdminSignIn() {
+  return <Auth audience="admin" />;
+}
+
+function DefaultSignIn() {
+  return <Auth />;
+}
+
+function ProtectedClientRoute() {
+  const { user, isLoading: authLoading } = useAuth();
+  const { profile, isLoading: authorizationLoading, can } = useAuthorization();
+
+  if (authLoading || authorizationLoading) return <LoadingScreen />;
+  if (!user) return <ClientSignIn />;
+  if (!profile || !can("can_view_dashboard")) {
+    return <AccessDenied message="Your account does not have permission to view the client dashboard." />;
+  }
+  return <UserDashboard />;
+}
+
 function ProtectedCaseRoute() {
   const { user, isLoading: authLoading } = useAuth();
   const { isLoading: authorizationLoading, can } = useAuthorization();
@@ -105,7 +129,7 @@ function ProtectedManagementRoute({ outreach = false }: { outreach?: boolean }) 
   const { isLoading: authorizationLoading, isAdmin, isOwner } = useAuthorization();
 
   if (authLoading || authorizationLoading) return <LoadingScreen />;
-  if (!user) return <Auth />;
+  if (!user) return <AdminSignIn />;
   if (!isAdmin && !isOwner) {
     return <AccessDenied message="Administrative access is restricted to Owner and Admin accounts." />;
   }
@@ -125,7 +149,10 @@ function Router() {
     <Suspense fallback={<LoadingScreen />}>
       <Switch>
         <Route path="/" component={Home} />
-        <Route path="/auth" component={Auth} />
+        <Route path="/auth" component={DefaultSignIn} />
+        <Route path="/client/login" component={ClientSignIn} />
+        <Route path="/admin/login" component={AdminSignIn} />
+        <Route path="/client" component={ProtectedClientRoute} />
         <Route path="/auth/callback" component={AuthCallback} />
         <Route path="/auth/confirm" component={AuthCallback} />
         <Route path="/dashboard" component={RoleDestination} />
