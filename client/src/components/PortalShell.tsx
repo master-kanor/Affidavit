@@ -62,8 +62,7 @@ export function PortalShell({
 
   const sidebar = (
     <aside
-      className={`flex h-full flex-col border-r border-[#cbd4d8] bg-[#18262e] text-white transition-[width] ${collapsed ? "w-[76px]" : "w-[272px]"}`}
-    >
+      className={`flex h-full flex-col border-r border-white/10 bg-[#202123] text-white transition-[width] ${collapsed ? "w-[76px]" : "w-[272px]"}`}    >
       <div className="flex min-h-20 items-center justify-between border-b border-white/10 px-4">
         <button
           className="flex min-w-0 items-center gap-3 text-left"
@@ -107,8 +106,7 @@ export function PortalShell({
             key={id}
             onClick={() => choose(id)}
             title={collapsed ? label : undefined}
-            className={`flex min-h-11 w-full items-center gap-3 px-3 text-sm font-medium transition ${active === id ? "bg-[#fffdfa] text-[#21313a]" : "text-[#c8d1d5] hover:bg-white/8 hover:text-white"}`}
-          >
+            className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium transition ${active === id ? "bg-[#343541] text-white" : "text-[#c8d1d5] hover:bg-[#2a2b32] hover:text-white"}`}          >
             <Icon className="h-4.5 w-4.5 shrink-0" />
             {!collapsed && label}
           </button>
@@ -117,8 +115,7 @@ export function PortalShell({
         {(manager || can("can_view_dossier")) && (
           <button
             onClick={() => setLocation("/dossier")}
-            className="flex min-h-11 w-full items-center gap-3 px-3 text-sm font-medium text-[#c8d1d5] hover:bg-white/8 hover:text-white"
-          >
+            className="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium text-[#c8d1d5] hover:bg-[#2a2b32] hover:text-white"          >
             <ShieldCheck className="h-4.5 w-4.5 shrink-0" />
             {!collapsed && "Case workspace"}
           </button>
@@ -139,8 +136,7 @@ export function PortalShell({
         )}
         <button
           onClick={() => void logout()}
-          className="flex min-h-11 w-full items-center gap-3 px-3 text-sm text-[#c8d1d5] hover:bg-white/8"
-        >
+          className="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-sm text-[#c8d1d5] hover:bg-[#2a2b32]"        >
           <LogOut className="h-4.5 w-4.5 shrink-0" />
           {!collapsed && "Sign out"}
         </button>
