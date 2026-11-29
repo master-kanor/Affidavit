@@ -1,0 +1,16 @@
+name: Master Runner smoke
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  runner-smoke:
+    name: Runner connectivity
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux, x64, hillstreet-railway]
+    timeout-minutes: 3
+    steps:
+      - name: Confirm runner can execute a job
+        run: echo "HillStreet runner accepted and executed the smoke job."
