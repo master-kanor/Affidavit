@@ -1,0 +1,118 @@
+name: Deploy Workers to Cloudflare
+
+on:
+  # Deploy only after the main CI pipeline has passed for main, so Workers
+  # deployments can no longer trigger independently of validation.
+  workflow_run:
+    workflows: [CI/CD Pipeline]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+concurrency:
+  group: cloudflare-workers-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  deploy-workers:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 15
+    steps:
+      - name: Checkout validated commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Wrangler
+        run: npm install -g wrangler@3.90.0
+
+      - name: Deploy AI Gateway Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          wrangler deploy workers/ai-gateway.js --name=ai-gateway --compatibility-date=2026-08-20
+
+      - name: Deploy Evidence Proxy Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          wrangler deploy workers/evidence-proxy.js --name=evidence-proxy --compatibility-date=2026-08-20
+
+      - name: Deploy API Handler Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          wrangler deploy functions/api-handler.js --name=api-handler --compatibility-date=2026-08-20
+
+      # Authoritative, WAF-independent verification that each worker has a
+      # recorded deployment. This is the blocking acceptance check; the public
+      # HTTP check below is advisory because the zone WAF challenges CI
+      # runner IPs on the free plan (Bot Fight Mode cannot be skipped).
+      - name: Verify worker deployments via Cloudflare API (blocking)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          for worker in ai-gateway evidence-proxy api-handler; do
+            echo "Checking ${worker}..."
+            response=$(curl -s --max-time 30 \
+              -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+              "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/workers/scripts/${worker}/deployments")
+            echo "${response}" | python3 -c '
+import json, sys
+d = json.load(sys.stdin)
+if not d.get("success"):
+    print("  API error:", d.get("errors")); sys.exit(1)
+deps = (d.get("result") or {}).get("deployments") or []
+print("  deployments recorded:", len(deps))
+if deps:
+    print("  latest deployment:", deps[0].get("created_on"))
+sys.exit(0 if deps else 1)
+' || { echo "::error::${worker} has no recorded deployments; deployment failed."; exit 1; }
+          done
+
+      - name: Smoke check public endpoints (WAF-aware, blocking on real failures)
+        env:
+          API_URL: https://api.masterkanorcase.online
+        run: |
+          set -uo pipefail
+          failures=0
+          for endpoint in "/health" "/ai/health" "/evidence/health"; do
+            status=$(curl -s -o /dev/null -w "%{http_code}" --max-time 15 "${API_URL}${endpoint}" || echo "000")
+            echo "${endpoint}: ${status}"
+            if [ "$status" = "403" ]; then
+              mitigated=$(curl -sI --max-time 15 "${API_URL}${endpoint}" | grep -i "cf-mitigated: challenge" || true)
+              if [ -n "$mitigated" ]; then
+                echo "::warning::${endpoint} returned 403 (Cloudflare challenge; expected for CI runner IPs on the free plan). Verified via API instead."
+              else
+                echo "::error::${endpoint} returned 403 without a challenge header; expected 200."
+                failures=$((failures + 1))
+              fi
+            elif [ "$status" != "200" ]; then
+              echo "::error::${endpoint} returned ${status}; expected 200."
+              failures=$((failures + 1))
+            fi
+          done
+          if [ "$failures" -ne 0 ]; then
+            echo "::error::${failures} endpoint check(s) failed; deployment rejected."
+            exit 1
+          fi
