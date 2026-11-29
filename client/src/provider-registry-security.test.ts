@@ -9,11 +9,11 @@ const requestPolicy = fs.readFileSync(
 );
 const vault = fs.readFileSync("functions/_shared/credentials.ts", "utf8");
 const migration = fs.readFileSync(
-  "supabase/migrations/20260820000008_ai_provider_registry.sql",
+  "supabase/migrations/20260820144950_ai_provider_registry.sql",
   "utf8"
 );
 const correction = fs.readFileSync(
-  "supabase/migrations/20260820000009_provider_registry_api_only.sql",
+  "supabase/migrations/20260820145153_provider_registry_api_only.sql",
   "utf8"
 );
 
