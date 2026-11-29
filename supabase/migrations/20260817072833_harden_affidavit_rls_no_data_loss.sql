@@ -53,6 +53,5 @@ CREATE POLICY messages_participant_update ON public.team_messages FOR UPDATE TO 
 CREATE POLICY messages_sender_insert ON public.team_messages FOR INSERT TO authenticated WITH CHECK (sender_id = auth.uid());
 
 DROP POLICY IF EXISTS authenticated_read_ai_audits ON public.ai_audits;
-CREATE POLICY authenticated_read_ai_audits ON public.ai_audits FOR SELECT TO authenticated USING (true);
 END;
 $legacy_migration$;
