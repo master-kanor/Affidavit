@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const workspaceApi = readFileSync(new URL("../../functions/api/cases/[caseId]/workspace.ts", import.meta.url), "utf8");
-const correction = readFileSync(new URL("../../supabase/migrations/20260820000005_guest_reviewer_security_correction.sql", import.meta.url), "utf8");
-const aiFoundation = readFileSync(new URL("../../supabase/migrations/20260820000006_ai_knowledge_foundation.sql", import.meta.url), "utf8");
+const correction = readFileSync(new URL("../../supabase/migrations/20260820132123_guest_reviewer_security_correction.sql", import.meta.url), "utf8");
+const aiFoundation = readFileSync(new URL("../../supabase/migrations/20260820132128_ai_knowledge_foundation.sql", import.meta.url), "utf8");
 const caseReview = readFileSync(new URL("./pages/CaseReview.tsx", import.meta.url), "utf8");
 
 describe("Guest Reviewer security boundaries", () => {

@@ -1,9 +1,9 @@
 -- Affidavit D1 initial schema (draft)
 -- Converted from Supabase PostgreSQL migrations:
---   20260820000000_case_portal_security.sql
---   20260820000003_portal_control_center.sql
---   20260820000006_ai_knowledge_foundation.sql
---   20260820000008_ai_provider_registry.sql
+--   20260820115742_case_portal_security.sql
+--   20260820131044_portal_control_center.sql
+--   20260820132128_ai_knowledge_foundation.sql
+--   20260820144950_ai_provider_registry.sql
 -- Conversion rules:
 --   uuid PK defaults -> app-generated UUIDs (crypto.randomUUID() in Workers)
 --   timestamptz -> TEXT (ISO-8601 UTC, strftime default)
