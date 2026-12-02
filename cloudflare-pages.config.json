@@ -1,6 +1,6 @@
 {
-  "name": "master-kanor-affidavit",
-  "description": "Affidavit application for master-kanor",
+  "name": "master-kanor-case",
+  "description": "Master Kanor Case official affidavit and protected evidence portal",
   "production_domain": "masterkanorcase.online",
   "admin_subdomain": null,
   "health_checks": {},

@@ -130,3 +130,8 @@ Fixed the Cloud Build error where downstream environment builders expected `dist
 - **Build Pipeline Fix**: Resolved the Cloud Build `dist/public/*` file-matching failure by adding a safe build-output mirroring step in `deploy.yml` (`mkdir -p dist/public && find dist -maxdepth 1 ... -exec cp -r {} dist/public/ \;`).
 - **Test & Typecheck Results**: 4 test files passed successfully (23 tests), TypeScript compilation passed with zero errors, and Vite production build completed successfully.
 - **GitHub Actions Verification**: Run ID `32038640902` for commit `a1740124ecb9d9f23bed5a3bf4f6620967a09646` completed with status `success`.
+
+
+## Consolidation status
+
+The canonical repository checkout now includes the verified 87-page official affidavit artifact, its SHA-256/page-count manifest, and a CI validation gate. The desired Cloudflare Pages name is `master-kanor-case`; the live provider project remains `affidavit` until the Pages API supports a verified, non-disruptive rename. The direct Pages project-list request returned provider error `8000000`, so no Pages project or DNS mutation was performed. Configure `PAGES_URL` as a repository secret when the Pages origin changes; the deployment workflow retains the currently verified `https://affidavit-abo.pages.dev` fallback until then.

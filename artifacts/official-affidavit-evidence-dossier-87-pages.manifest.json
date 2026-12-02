@@ -1,0 +1,9 @@
+{
+  "artifact": "official-affidavit-evidence-dossier-87-pages.pdf",
+  "sourceRole": "official affidavit source",
+  "preservationRule": "The PDF bytes and official text must not be rewritten. Evidence galleries are separate presentation metadata.",
+  "pages": 87,
+  "bytes": 41818105,
+  "sha256": "9009d1e969bf47ad78b7a1231bcaaa3b7d593bdc1e2761d7c603dd0bfada6034",
+  "sourceVerifiedAt": "2026-12-02T14:22:13Z"
+}

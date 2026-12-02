@@ -41,7 +41,7 @@ const homeSource = readFileSync(new URL("./pages/Home.tsx", import.meta.url), "u
   });
 
   it("smoke-checks the Pages origin, canonical domain, and auth route", () => {
-    expect(workflow).toContain("https://affidavit-abo.pages.dev");
+    expect(workflow).toContain("secrets.PAGES_URL || 'https://affidavit-abo.pages.dev'");
     expect(workflow).toContain("https://masterkanorcase.online");
     expect(workflow).toContain("bash scripts/smoke-test-deployment.sh");
     expect(workflow).toContain("CANONICAL_URL");
