@@ -14,10 +14,6 @@
     {
       "pattern": "masterkanorcase.online",
       "custom_domain": true
-    },
-    {
-      "pattern": "www.masterkanorcase.online",
-      "custom_domain": true
     }
   ]
 }
