@@ -1,10 +1,23 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "affidavit",
-  "pages_build_output_dir": "./dist/public",
-  "compatibility_date": "2026-08-20",
+  "name": "master-kanor-case",
+  "compatibility_date": "2026-12-03",
   "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist/public",
+    "not_found_handling": "single-page-application"
+  },
   "vars": {
     "CORS_ALLOWED_ORIGIN": "https://masterkanorcase.online"
-  }
+  },
+  "routes": [
+    {
+      "pattern": "masterkanorcase.online",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.masterkanorcase.online",
+      "custom_domain": true
+    }
+  ]
 }
