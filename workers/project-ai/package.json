@@ -1,0 +1,12 @@
+{
+  "name": "master-kanor-case-ai",
+  "private": true,
+  "type": "module",
+  "scripts": {"test": "node --test worker.test.js", "deploy": "wrangler deploy"},
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "0.34.1",
+    "zod": "4.6.6"
+  },
+  "devDependencies": {"wrangler": "4.170.0"}
+}

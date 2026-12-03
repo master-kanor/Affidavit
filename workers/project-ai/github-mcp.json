@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "master-kanor-case-ai": {
+      "type": "http",
+      "url": "https://master-kanor-case-ai.tanauancharles1.workers.dev/mcp",
+      "headers": {
+        "Authorization": "$COPILOT_MCP_MKCASE_AUTH"
+      },
+      "tools": ["project_status", "ask_model", "search_project_vectors"]
+    }
+  }
+}
