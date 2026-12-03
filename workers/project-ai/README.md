@@ -12,7 +12,7 @@ Use Workers Free to enforce the inference quota. The Worker fixes the model IDs,
 
 Copy the server entry from `github-mcp.json` into the repository's **Settings → Copilot → MCP servers** configuration. Preserve existing server entries. Under **Settings → Secrets and variables → Agents**, store `COPILOT_MCP_MKCASE_AUTH` with the complete Authorization header value, including the Bearer prefix. GitHub makes this secret available to the MCP configuration. Use repository-scoped credentials.
 
-Validate from an entitled Copilot session by calling `project_status` and running `search_project_vectors` for “Node build and release”. The index contains a public setup fixture named `mkcase-build-and-release`. A Copilot session depends on the repository's policies and available GitHub plan quota.
+Validate from an entitled Copilot session by calling `project_status` and running `search_project_vectors` for “Node build and release”. Vectorize accepted an upsert for the public setup fixture `mkcase-build-and-release`. A Copilot session depends on the repository's policies and available GitHub plan quota.
 
 ## AI Search
 
