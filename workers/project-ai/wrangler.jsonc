@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "master-kanor-case-ai",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-03",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "ai": { "binding": "AI" },
+  "vectorize": [{ "binding": "MEMORY", "index_name": "mkcase-memory" }],
+  "vars": { "GATEWAY_ID": "mkcase-gateway" }
+}
